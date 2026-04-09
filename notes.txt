@@ -1,0 +1,15 @@
+# para subir a stack completa do grafana para open telemetry
+docker run -d -p 3000:3000 -p 4317:4317 -p 4318:4318 --rm --name lgtm -ti grafana/otel-lgtm:latest
+
+# para rodar a API
+go build
+set OTEL_SERVICE_NAME=api
+set TOKEN_SERVICE_URL=https://sqs.sa-east-1.amazonaws.com/12345678900/teste
+set LISTENING_PORT=9000
+bff
+
+# exemplo de chamada da API
+curl -X GET http://localhost:9000/health
+curl -X POST -H "Content-Type:application/json" -d @product.json http://localhost:9000/products
+curl -X GET http://localhost:9000/products/d2d71ca6-976e-4178-bca5-6676f0f01e45
+curl -X PUT -H "Content-Type:application/json" -d @product.json http://localhost:9000/products/d2d71ca6-976e-4178-bca5-6676f0f01e45

@@ -1,0 +1,7 @@
+{
+    "id": "123",
+    "codigoProduto": "PROD-001",
+    "nomeProduto": "Produto Exemplo",
+    "descricaoProduto": "Este é um produto de exemplo",
+    "ativo": true
+}
